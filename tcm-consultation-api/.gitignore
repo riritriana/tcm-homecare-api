@@ -1,0 +1,9 @@
+# Dependencies
+/node_modules
+
+# Environment Variables and Secrets
+.env
+
+# Logs and temp files
+npm-debug.log*
+.DS_Store

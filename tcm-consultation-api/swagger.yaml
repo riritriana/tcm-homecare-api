@@ -1,0 +1,58 @@
+openapi: 3.0.0
+info:
+  title: TCM Homecare Consultation API
+  version: 1.0.0
+  description: API untuk mengelola sesi konsultasi online antara Pasien dan Terapis.
+servers:
+  - url: http://localhost:3000/api
+    description: Server Pengembangan Lokal
+
+paths:
+  /consultations:
+    get:
+      tags: [Consultation]
+      summary: Mendapatkan daftar konsultasi pengguna (Membutuhkan Otentikasi)
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Daftar konsultasi berhasil diambil.
+        '401':
+          description: Akses Ditolak (Token tidak valid/hilang)
+
+    post:
+      tags: [Consultation]
+      summary: Membuat sesi konsultasi baru (Membutuhkan Otentikasi)
+      description: |
+        Membuat entri konsultasi baru. ID pasien (user_id) secara otomatis
+        diambil dari Token JWT yang digunakan dalam otorisasi.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                therapist_id:
+                  type: integer
+                  description: ID Terapis yang dipilih.
+                notes:
+                  type: string
+                  description: Catatan keluhan/permintaan konsultasi awal.
+              required:
+                - therapist_id
+                - notes
+      responses:
+        '201':
+          description: Konsultasi baru berhasil dibuat.
+        '400':
+          description: Input tidak valid.
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
